@@ -1,0 +1,1 @@
+�17:44:00.942 [Test worker] INFO com.example.demo.adapter.in.messaging.UserCreatedConsumer -- RabbitMQ 메시지 수신 [type=USER_CREATED, version=v1]

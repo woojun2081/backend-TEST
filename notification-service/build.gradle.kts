@@ -23,4 +23,6 @@ dependencies {
 
 tasks.withType<Test> {
     useJUnitPlatform()
+    testClassesDirs = sourceSets["test"].output.classesDirs
+    classpath = sourceSets["test"].runtimeClasspath
 }

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.demo.UserCreatedConsumerTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-11T08:44:00" hostname="DESKTOP-H3MSU5E" time="0.189">
+  <properties/>
+  <testcase name="RabbitMQ 이벤트 수신 시 도메인 객체로 변환하여 환영 알림 유스케이스를 호출한다" classname="com.example.demo.UserCreatedConsumerTest" time="0.189"/>
+  <system-out><![CDATA[17:44:00.942 [Test worker] INFO com.example.demo.adapter.in.messaging.UserCreatedConsumer -- RabbitMQ 메시지 수신 [type=USER_CREATED, version=v1]
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
