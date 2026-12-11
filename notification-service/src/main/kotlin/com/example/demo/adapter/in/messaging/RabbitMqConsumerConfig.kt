@@ -4,6 +4,8 @@ import org.springframework.amqp.core.Binding
 import org.springframework.amqp.core.BindingBuilder
 import org.springframework.amqp.core.Queue
 import org.springframework.amqp.core.TopicExchange
+import org.springframework.amqp.support.converter.DefaultJackson2JavaTypeMapper
+import org.springframework.amqp.support.converter.Jackson2JavaTypeMapper
 import org.springframework.amqp.support.converter.Jackson2JsonMessageConverter
 import org.springframework.amqp.support.converter.MessageConverter
 import org.springframework.context.annotation.Bean
@@ -36,5 +38,12 @@ class RabbitMqConsumerConfig {
     }
 
     @Bean
-    fun jsonMessageConverter(): MessageConverter = Jackson2JsonMessageConverter()
+    fun jsonMessageConverter(): MessageConverter {
+        val converter = Jackson2JsonMessageConverter()
+        val typeMapper = DefaultJackson2JavaTypeMapper().apply {
+            typePrecedence = Jackson2JavaTypeMapper.TypePrecedence.INFERRED
+        }
+        converter.setJavaTypeMapper(typeMapper)
+        return converter
+    }
 }
